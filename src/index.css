@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 35 30% 95%;
+    --foreground: 25 40% 20%;
+
+    --card: 35 25% 92%;
+    --card-foreground: 25 40% 20%;
+
+    --popover: 35 25% 92%;
+    --popover-foreground: 25 40% 20%;
+
+    --primary: 35 50% 35%;
+    --primary-foreground: 35 30% 95%;
+    --primary-glow: 35 60% 45%;
+
+    --secondary: 35 20% 88%;
+    --secondary-foreground: 25 40% 20%;
+
+    --muted: 35 15% 85%;
+    --muted-foreground: 25 20% 45%;
+
+    --accent: 30 70% 40%;
+    --accent-foreground: 35 30% 95%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 35 30% 95%;
+
+    --border: 35 20% 80%;
+    --input: 35 20% 85%;
+    --ring: 35 50% 35%;
+
+    --radius: 0.75rem;
+
+    /* Custom Design Tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(35 50% 35%), hsl(30 70% 40%));
+    --gradient-card: linear-gradient(145deg, hsl(35 25% 93% / 0.9), hsl(35 25% 90% / 0.95));
+    --gradient-glow: radial-gradient(circle, hsl(35 50% 40% / 0.2), transparent 70%);
+    
+    --shadow-glow: 0 0 40px hsl(35 50% 40% / 0.2);
+    --shadow-card: 0 25px 50px -12px hsl(25 40% 20% / 0.15);
+    --shadow-elevated: 0 20px 40px hsl(25 40% 20% / 0.12), 0 0 60px hsl(35 50% 40% / 0.08);
+
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8' fill='none' stroke='%23996B3D' stroke-width='2'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23996B3D'/%3E%3C/svg%3E") 10 10, auto;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  a, button, [role="button"], input[type="submit"], input[type="button"], .cursor-pointer {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l14 9-7 2-4 7-3-18z' fill='%23996B3D' stroke='%23C48B4A' stroke-width='1'/%3E%3C/svg%3E") 5 3, pointer;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl border border-border/50;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .floating-element {
+    animation: float 6s ease-in-out infinite;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
+  .floating-element-delayed {
+    animation: float 8s ease-in-out infinite;
+    animation-delay: -2s;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
+  .pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+    will-change: box-shadow, opacity, transform;
+  }
+
+  .rotate-slow {
+    animation: rotateSlow 25s linear infinite;
+  }
+
+  .rotate-slow-reverse {
+    animation: rotateSlowReverse 30s linear infinite;
+  }
+
+  .video-overlay {
+    background: linear-gradient(
+      180deg,
+      hsl(35 30% 95% / 0.88) 0%,
+      hsl(35 30% 95% / 0.82) 30%,
+      hsl(35 30% 95% / 0.85) 70%,
+      hsl(35 30% 95% / 0.92) 100%
+    );
+  }
+}
+
+@layer utilities {
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-15px) rotate(2deg);
+    }
+    50% {
+      transform: translateY(-25px) rotate(0deg);
+    }
+    75% {
+      transform: translateY(-10px) rotate(-2deg);
+    }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      opacity: 0.4;
+      box-shadow: 0 0 15px hsl(35 50% 40% / 0.15);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 35px hsl(35 50% 40% / 0.35);
+    }
+  }
+
+  @keyframes rotateSlow {
+    from {
+      transform: rotateX(70deg) rotate(0deg);
+    }
+    to {
+      transform: rotateX(70deg) rotate(360deg);
+    }
+  }
+
+  @keyframes rotateSlowReverse {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes float3D {
+    0%, 100% {
+      transform: translateY(0) rotateX(0deg) rotateY(0deg);
+    }
+    25% {
+      transform: translateY(-20px) rotateX(5deg) rotateY(10deg);
+    }
+    50% {
+      transform: translateY(-30px) rotateX(0deg) rotateY(0deg);
+    }
+    75% {
+      transform: translateY(-15px) rotateX(-5deg) rotateY(-10deg);
+    }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(35 50% 40% / 0.1),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+
+  .animate-float-3d {
+    animation: float3D 8s ease-in-out infinite;
+  }
+
+  /* Prefer reduced motion or coarse pointers: reduce heavy animations and filters */
+  @media (prefers-reduced-motion: reduce), (pointer: coarse) {
+    .floating-element,
+    .floating-element-delayed,
+    .pulse-glow,
+    .rotate-slow,
+    .rotate-slow-reverse,
+    .animate-float-3d {
+      animation: none !important;
+      opacity: 0.9 !important;
+      transform: none !important;
+    }
+
+    .glass-card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+  }
+}
